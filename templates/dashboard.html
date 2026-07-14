@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>AI Art Generator</title>
+
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+<div class="navbar">
+
+<a href="/dashboard">Home</a>
+
+<a href="/gallery">Gallery</a>
+
+<a href="/">Logout</a>
+
+</div>
+<body>
+
+<div class="dashboard">
+
+    <h1>🎨 AI Art Generator</h1>
+
+    <p>Describe your dream image below</p>
+
+    <form method="POST">
+
+    <textarea
+        name="prompt"
+        placeholder="Describe your image..."
+        required></textarea>
+
+    <h3>Select Style</h3>
+
+    <select name="style" class="style-select">
+
+    <option value="Realistic">Realistic</option>
+
+    <option value="Anime">Anime</option>
+
+    <option value="Fantasy">Fantasy</option>
+
+    <option value="Cartoon">Cartoon</option>
+
+    <option value="Cyberpunk">Cyberpunk</option>
+
+</select>
+
+    <button
+        type="submit"
+        class="generate-btn">
+
+        ✨ Generate Art
+
+    </button>
+
+</form>
+
+    </form>
+
+    {% if image_url %}
+
+    <div class="result">
+
+        <h2>Generated Artwork</h2>
+
+        <img src="{{ image_url }}"
+             class="generated-image">
+
+        <br><br>
+
+        <a href="{{ image_url }}"
+           target="_blank">
+
+            <button class="generate-btn">
+
+                ⬇ Download Image
+
+            </button>
+
+        </a>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>

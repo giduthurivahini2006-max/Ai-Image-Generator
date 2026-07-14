@@ -1,0 +1,19 @@
+@app.route('/gallery')
+def gallery():
+
+    conn = sqlite3.connect("art.db")
+
+    cursor = conn.cursor()
+
+    cursor.execute(
+        "SELECT * FROM artworks ORDER BY id DESC"
+    )
+
+    artworks = cursor.fetchall()
+
+    conn.close()
+
+    return render_template(
+        'gallery.html',
+        artworks=artworks
+    )

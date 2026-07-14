@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Art Generator Login</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="login-box">
+
+        <h1>🎨 AI Art Generator</h1>
+
+        <p>Create amazing AI generated artwork</p>
+
+        <form action="/dashboard" method="POST">
+
+            <input type="email"
+                   placeholder="Email"
+                   required>
+
+            <input type="password"
+                   placeholder="Password"
+                   required>
+
+            <button type="submit">
+                Login
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>
